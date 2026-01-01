@@ -2,19 +2,19 @@
 <html>
 
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign in</title>
   <link href="./dist/output.css" rel="stylesheet">
 </head>
 
-<body class="flex items-center justify-center h-screen bg-white">
+<body class="bg-white">
 
   <!-- Main container -->
-  <div class="flex w-[calc(100%-30px)] h-[calc(100%-30px)] p-0">
+  <div class="flex flex-col md:flex-row md:h-screen p-4 gap-6">
     <!-- Left side -->
-    <div class="flex-1 flex items-center justify-center">
+    <div class="order-2 md:order-1 flex-1 flex items-center justify-center">
       <!-- Login form container -->
-      <div class="flex flex-col w-3/5 max-h-full rounded-lg gap-6">
+      <div class="flex flex-col w-full max-w-md md:w-3/5 max-h-full rounded-lg gap-6">
         <!-- 1. Intro  -->
         <div>
           <h2 class="text-black text-2xl font-semibold mb-2">Welcome Back 👋</h2>
@@ -85,8 +85,8 @@
     </div>
 
     <!-- Right side -->
-    <div class="flex-1 rounded-[20px] overflow-hidden">
-      <img src="./src/assets/flowers.jpg" alt="flowers" class="w-full h-full object-cover">
+    <div class="order-1 md:order-2 flex-1 rounded-3xl overflow-hidden">
+      <img src="./src/assets/flowers.jpg" alt="flowers" class="h-48 w-full md:h-full object-cover">
     </div>
   </div>
 
