@@ -4,21 +4,34 @@
 <head>
   <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign in</title>
+  <script>
+    // Apply theme on initial load
+    if (
+      localStorage.theme === "dark" ||
+      (!("theme" in localStorage) &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  </script>
   <link href="./dist/output.css" rel="stylesheet">
 </head>
 
-<body class="bg-white">
+<body class="bg-slate-100 dark:bg-slate-900">
 
   <!-- Main container -->
   <div class="flex flex-col md:flex-row md:h-screen p-4 gap-6">
     <!-- Left side -->
     <div class="order-2 md:order-1 flex-1 flex items-center justify-center">
       <!-- Login form container -->
-      <div class="flex flex-col w-full max-w-md md:w-3/5 max-h-full rounded-lg gap-6">
+      <div class="flex flex-col w-full max-w-md md:w-3/5 max-h-full rounded-lg gap-6 p-6 dark:bg-slate-800">
         <!-- 1. Intro  -->
         <div>
-          <h2 class="text-black text-2xl font-semibold mb-2">Welcome Back 👋</h2>
-          <p class="text-slate-800 font-normal">Today is a new day. It's your day. You shape it. Sign in to start
+          <h2 class="text-black dark:text-white text-2xl font-semibold mb-2">Welcome Back 👋</h2>
+          <p class="text-slate-800 dark:text-slate-300 font-normal">Today is a new day. It's your day. You shape it.
+            Sign in to start
             managing your
             projects.</p>
         </div>
@@ -26,18 +39,30 @@
         <div>
           <form class="flex flex-col gap-4">
             <div class="flex flex-col gap-0.5">
-              <label for="email" class="font-normal">Email</label>
-              <input type="email" placeholder="Example@email.com"
-                class="p-2 rounded-xl bg-slate-200 border border-gray-300 focus:outline-none focus:ring-1 focus:ring-slate-400">
+              <label for="email" class="font-normal text-slate-700 dark:text-slate-300">Email</label>
+              <input type="email" placeholder="Example@email.com" class="p-2 rounded-xl
+         bg-slate-200 dark:bg-slate-700
+         border border-gray-300 dark:border-slate-600
+         text-black dark:text-white
+         focus:outline-none focus:ring-1
+         focus:ring-slate-400 dark:focus:ring-slate-500">
             </div>
             <div class="flex flex-col gap-0.5">
-              <label for="password" class="font-normal">Password</label>
-              <input type="password" placeholder="At least 8 characters"
-                class="p-2 rounded-xl bg-slate-200 border border-gray-300 focus:outline-none focus:ring-1 focus:ring-slate-400">
+              <label for="password" class="font-normal text-slate-700 dark:text-slate-300">Password</label>
+              <input type="password" placeholder="At least 8 characters" class="p-2 rounded-xl
+         bg-slate-200 dark:bg-slate-700
+         border border-gray-300 dark:border-slate-600
+         text-black dark:text-white
+         focus:outline-none focus:ring-1
+         focus:ring-slate-400 dark:focus:ring-slate-500">
             </div>
-            <a href="https://flowers/forgetpassword" class="text-right text-sm text-blue-800 hover:underline">Forgot
+            <a href="https://flowers/forgetpassword"
+              class="text-right text-sm text-blue-800 dark:text-blue-400 hover:underline">Forgot
               Password?</a>
-            <button type="submit" class="bg-slate-800 text-white p-2 rounded-xl hover:bg-slate-900 transition">Sign
+            <button type="submit" class="bg-slate-800 dark:bg-slate-600
+         text-white p-2 rounded-xl
+         hover:bg-slate-900 dark:hover:bg-slate-500
+         transition">Sign
               In</button>
           </form>
         </div>
@@ -46,30 +71,44 @@
           <!-- OR separator -->
           <div>
             <div class="flex items-center gap-3">
-              <hr class="grow border-t border-gray-300">
-              <span class="text-gray-500 text-sm">Or</span>
-              <hr class="grow border-t border-gray-300">
+              <hr class="grow border-t border-gray-300 dark:border-slate-600">
+              <span class="text-gray-500 dark:text-slate-400 text-sm">Or</span>
+              <hr class="grow border-t border-gray-300 dark:border-slate-600">
             </div>
           </div>
           <!-- buttons -->
           <div class="flex flex-col gap-4">
-            <button
-              class="w-full bg-slate-200 text-slate-800 p-2 rounded-xl hover:bg-slate-300 transition flex justify-center">
+            <button class="w-full bg-slate-200 dark:bg-slate-700
+         text-slate-800 dark:text-slate-200
+         p-2 rounded-xl
+         hover:bg-slate-300 dark:hover:bg-slate-600
+         transition flex justify-center">
 
               <div class="flex items-center gap-3 w-50">
                 <span class="flex w-6 justify-center">
-                  <img src="./src/assets/icons/google.svg" class="w-5 h-5 text-slate-700" alt="Facebook">
+                  <svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <title>Google</title>
+                    <path
+                      d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
+                  </svg>
                 </span>
                 <span>Sign in with Google</span>
               </div>
             </button>
 
-            <button
-              class="w-full bg-slate-200 text-slate-800 p-2 rounded-xl hover:bg-slate-300 transition flex justify-center">
+            <button class="w-full bg-slate-200 dark:bg-slate-700
+         text-slate-800 dark:text-slate-200
+         p-2 rounded-xl
+         hover:bg-slate-300 dark:hover:bg-slate-600
+         transition flex justify-center">
 
               <div class="flex items-center gap-3 w-50">
                 <span class="flex w-6 justify-center">
-                  <img src="./src/assets/icons/facebook.svg" class="w-5 h-5 text-slate-700" alt="Facebook">
+                  <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                    <title>Facebook</title>
+                    <path
+                      d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
+                  </svg>
                 </span>
                 <span>Sign in with Facebook</span>
               </div>
@@ -78,8 +117,8 @@
         </div>
         <!-- FOOTER -->
         <div class="flex flex-row justify-center items-center">
-          <p class="mr-1.5">Don't you have an account? </p>
-          <a href="https//flowers/signup" class="text-right text-sm text-blue-800 hover:underline">Sign up</a>
+          <p class="mr-1.5 text-slate-800 dark:text-slate-300">Don't you have an account? </p>
+          <a href="https//flowers/signup" class="text-sm text-blue-800 dark:text-blue-400 hover:underline">Sign up</a>
         </div>
       </div>
     </div>
