@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer components {
+  .input-field {
+    @apply p-2 rounded-xl bg-slate-200 dark:bg-slate-700 border border-gray-300 dark:border-slate-600 text-black dark:text-white focus:outline-none focus:ring-1 focus:ring-slate-400 dark:focus:ring-slate-500;
+  }
+
+  .btn-primary {
+    @apply bg-slate-800 dark:bg-slate-600 text-white p-2 rounded-xl hover:bg-slate-900 dark:hover:bg-slate-500 transition;
+  }
+
+  .btn-social {
+    @apply w-full bg-slate-200 dark: bg-slate-700 text-slate-800 dark:text-slate-200 p-2 rounded-xl hover:bg-slate-300 dark:hover:bg-slate-600 transition flex justify-center;
+  }
+
+  .form-label {
+    @apply font-normal text-slate-700 dark: text-slate-300;
+  }
+}
